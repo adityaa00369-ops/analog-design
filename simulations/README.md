@@ -1,4 +1,4 @@
-# Simulation files: two capacitor versions
+# Simulation files: original and corrected capacitors
 
 | Version | Portable schematic | Original file |
 |---|---|---|
@@ -9,11 +9,11 @@ Both use a 1.8 V supply and CS = 22.10 µF. The portable copies use a local `tsm
 
 The user has supplied the model card text in the discussion. Save that exact text as `tsmc081.lib` beside the portable schematics to run them. The model text includes a note that flicker-noise parameters came from another process; noise has not been validated here.
 
-## Check the bulk before the final comparison
+## Bulk connection and separate DC checks
 
 The supplied Draft6 uses `nmos4` at (112,96). The bulk pin is at (160,144). Its wire ends at (160,176), while the source pin is at (160,192). There is no connecting wire across that gap. The earlier Draft14 log also reports a floating node.
 
-These files preserve the historical circuits. They have not been silently corrected. For final reruns, save separate copies and connect the bulk to ground in both. Keep every other value unchanged. This is a wiring correction, separate from the capacitor change.
+These files preserve the historical circuits. They have not been silently corrected. Later bulk-grounded DC screenshots are now available for [original capacitors](../results/screenshots/bulk-check/original-op.png) and [corrected capacitors](../results/screenshots/bulk-check/corrected-op.png). Both show approximately 335.991 µA rather than the historical 457.264 µA. Keep these wiring cases separate. The screenshots do not mean the archived ASCs have been changed or their AC/transient analysis rerun. For final matched reruns, save separately labelled bulk-grounded files and extract the operating-point small-signal parameters.
 
 ## Run and compare
 

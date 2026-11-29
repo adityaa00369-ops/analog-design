@@ -1,46 +1,69 @@
 # 1.8 V common-source NMOS amplifier
 
-This project follows one amplifier through two capacitor versions. I used hand calculations and LTspice to study DC bias, voltage gain, frequency response and startup.
+This project follows one amplifier through its original and corrected coupling-capacitor designs. It brings together handwritten calculations, LTspice circuit files, screenshots and reproducible hand-model calculations.
 
-The goals were about 20 dB gain, a lower cutoff near 100 Hz, operation through 100 kHz and DC power below 1 mW with a 10 kΩ load.
+**Start with the [complete comparison](comparison.md): circuit values, DC bias, AC voltages and currents, time constants, simulation readings, and what remains to verify.** Both designs already have handwritten AC and transient work.
 
-## Why there are two versions
+## The two designs
 
-The first capacitor values gave a lower cutoff around 200 Hz. I increased the coupling capacitors to reduce signal loss near 100 Hz. This moved the lower cutoff toward 100 Hz. The larger capacitors can also make startup slower.
-
-| Part | Version 1 | Version 2 |
+| Part or parameter | Original | Corrected |
 |---|---:|---:|
 | Input capacitor CG | 24.7 nF | 123 nF |
 | Output capacitor CD | 140.1 nF | 1 µF |
 | Source capacitor CS | 22.10 µF | 22.10 µF |
+| Shared hand-analysis gm | 8.340 mS | 8.340 mS |
+| Shared hand-analysis ro | 36 kΩ | 36 kΩ |
 | Supply, resistors and transistor size | Same 1.8 V amplifier | Same |
 
-The DC calculation is common to both versions because ideal capacitors carry no steady DC current. The AC and startup calculations are different.
+The goal was about 20 dB gain, a lower cutoff near 100 Hz, operation through 100 kHz and DC power below 1 mW with a 10 kΩ load. The original coupling capacitors gave a lower cutoff around 200 Hz in the historical simulations. Increasing CG and CD moved it toward 100 Hz. The associated RC time scales became longer.
+
+Older repository pages call the original design **Version 1** and the corrected design **Version 2**. Conversation design numbers were different; use the capacitor values to identify each circuit. “Corrected” means the capacitor revision. The bulk-grounding check is a separate circuit change.
 
 ## Read in this order
 
-1. [Design targets, assumptions, transistor sizing and DC calculations](design-calculations.md).
-2. [Why I changed the capacitors: small steps, equations and comparison](capacitor-revision.md).
-3. [Frequency response, matrix equations and startup derivation](design-calculations.md#6-what-the-three-frequencies-mean). The numerical AC example in that file uses Version 2.
-4. [Original handwritten notes in topic order](notes/README.md).
-5. [Full simulation screenshots in order](results/evidence.md).
-6. [Simulation files and the bulk-connection check](simulations/README.md).
+1. [Complete original/corrected comparison and evidence status](comparison.md).
+2. [Why the coupling capacitor values changed](capacitor-revision.md).
+3. [New notebook collections: original transient analysis and capacitor correction](notes/additional-collections.md).
+4. [Earlier handwritten pages 01–38, including corrected-design work on pages 23–38](notes/README.md).
+5. [Earlier simulation evidence](results/evidence.md) and [additional current, frequency and bulk-check screenshots](results/additional-evidence.md).
+6. [Historical LTspice schematics and simulation instructions](simulations/README.md).
+7. [Earlier sizing and square-law analysis](design-calculations.md), retained as a separately labelled model.
 
-## What the results show
+## Current numerical comparison
 
-Both historical operating-point screenshots show about 457.264 µA drain current. Total supply power is about 0.835 mW. Midband gain is about 19.6 dB. The capacitor revision improves low-frequency transmission; it does not create extra midband gain.
+For a 2 mV peak, 1 kHz cosine input, the shared gm/ro hand model gives:
 
-The author reports a hand-calculated lower cutoff near 102 Hz for Version 2. This is **fL, not transistor transit frequency fT**, and it is not attributed to Python. The separate simplified model gives 83.13 Hz for Version 2 and 183.98 Hz for Version 1. These differences are stated openly. The complete 102 Hz hand substitution still needs to be added.
+| Peak AC quantity | Original | Corrected |
+|---|---:|---:|
+| Output voltage | 19.541 mV | 19.731 mV |
+| MOS drain current | 15.991 µA | 16.068 µA |
+| Output/load current | 1.954 µA | 1.973 µA |
+| Source-capacitor current | 15.982 µA | 16.060 µA |
+| Gate time constant | 1.594 ms | 7.938 ms |
 
-The original uploaded Draft6 schematic has an unconnected bulk terminal. Correcting that is a separate task. Historical screenshots are kept as original evidence, not presented as verified results of a corrected circuit.
+These are **hand-model results**, not new LTspice runs. The historical screenshots show about 457.264 µA DC drain current and about 0.835 mW total supply power. The output signal is in millivolts; current plots with a DC offset must not be read as AC amplitude alone.
 
-## Python calculation
+[Full amplitudes, phases and RC estimates](results/shared-hand-model.md) · [CSV table](results/shared-hand-model.csv).
 
-[Open the code](scripts/analyze.py) · [Read the numerical output](results/analytical-values.txt)
+## Reproduce the calculations
+
+The current comparison uses the same notebook gm and ro for both capacitor sets:
+
+```bash
+python scripts/compare_designs.py --write
+```
+
+The earlier square-law analysis uses a different parameter set (gm ≈ 7.865 mS, ro ≈ 42.74 kΩ). It remains available for historical comparison:
 
 ```bash
 python -m pip install -r requirements.txt
 python scripts/analyze.py
 ```
 
-The code evaluates the hand-model equations for both capacitor versions. It does not run the BSIM model. No generated design graphs are included.
+[Earlier analytical output](results/analytical-values.txt). Do not treat the parameter difference between these two scripts as a difference between the two capacitor designs.
+
+## Evidence status
+
+The November assembly adds **30 notebook photographs and 35 simulation images (30 screenshots plus five screen photographs)**, with [original filenames and checksums](results/source-manifest.csv). Original image bytes and earlier material are preserved.
+
+Corrected-design calculations and DC/AC/transient evidence are present. [Five corrected-capacitor transient screen photographs](results/additional-evidence.md#corrected-capacitor-transient-screen-photographs) show the gate, source/RS, CS current, RD current and output/CD current. Exact startup reconciliation, extracted BSIM small-signal parameters and same-run half-power crossings remain open. The separate bulk-grounded DC screenshots for both capacitor designs show approximately 335.991 µA; they are indexed separately from the approximately 457.264 µA historical comparison. No new LTspice simulation was run during this assembly.

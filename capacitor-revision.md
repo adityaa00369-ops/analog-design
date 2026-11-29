@@ -1,5 +1,7 @@
 # Why I changed the coupling capacitors
 
+[Complete comparison and evidence status](comparison.md) · [Original correction notebook](notes/additional-collections.md#why-the-capacitors-were-corrected). Original = legacy Version 1; Corrected = legacy Version 2. Both use gm = 8.340 mS and ro = 36 kΩ in the current hand comparison.
+
 ## 1. One amplifier, two capacitor versions
 
 The supply is 1.8 V in both versions. The transistor size and resistors stay the same. Only the input and output coupling capacitors change.
@@ -58,18 +60,18 @@ This is the input network's corner, not the whole amplifier's cutoff.
 
 ## 5. Derive the first output capacitor
 
-For an isolated output-network estimate, treat the source as AC ground. Use the approximate hand-model output resistance $r_o=42.74$ kΩ from the worked notes:
+For an isolated output-network estimate, treat the source as AC ground. Use the shared notebook output resistance $r_o=36$ kΩ:
 
 $$R_{left}=R_D\parallel r_o
-=\frac{1400\times42740}{1400+42740}\approx1356\ \Omega.$$
+=\frac{1400\times36000}{1400+36000}\approx1348\ \Omega.$$
 
 The output capacitor sees the sum of the resistance on its two sides:
 
-$$R_{eq,D}=R_{left}+R_L\approx11356\ \Omega.$$
+$$R_{eq,D}=R_{left}+R_L\approx11348\ \Omega.$$
 
 Setting this individual corner to 100 Hz gives
 
-$$C_D\approx\frac{1}{2\pi(11356)(100)}\approx140.2\text{ nF}.$$
+$$C_D\approx\frac{1}{2\pi(11348)(100)}\approx140.25\text{ nF}.$$
 
 This is close to the chosen 140.1 nF. The small difference depends on the output resistance and rounding used. This calculation explains the value; it is not an exact reconstruction of every original notebook substitution.
 
@@ -117,13 +119,13 @@ $$C_G=\frac{1}{2\pi R_Gf_G}.$$
 
 An allowed loss near 0.17 dB at 100 Hz leads to about 123 nF. The allowed loss is a design choice; the capacitor follows from the equation.
 
-This is a clear mathematical reason for the revised value. The original notes should be checked before claiming that this exact loss allowance was the rule used at the time.
+The supplied [correction notes](notes/capacitor-correction/IMG_20261111_230031.jpg) calculate CG ≈ 123.3 nF using a chosen individual corner of 20 Hz. The equation using an allowed loss is an equivalent explanation; it is not a claim that an exact 0.17 dB budget was the original selection rule.
 
 ## 8. Why use 1 µF for the revised output?
 
-Using the same isolated resistance estimate,
+The [original correction page](notes/capacitor-correction/IMG_20261111_230053.jpg) first obtains about 0.701 µF for a 20 Hz isolated corner, then chooses 1 µF. Using that selected value and the same isolated resistance estimate,
 
-$$f_D\approx\frac{1}{2\pi(11356)(1\times10^{-6})}=14.0\text{ Hz}.$$
+$$f_D\approx\frac{1}{2\pi(11348)(1\times10^{-6})}=14.0\text{ Hz}.$$
 
 At 100 Hz the isolated output-network loss is
 
@@ -164,8 +166,8 @@ $$\tau_{G2}=64539(123\times10^{-9})=7.938\text{ ms}.$$
 
 Isolated output estimate:
 
-$$\tau_{D1}=11356(140.1\times10^{-9})\approx1.591\text{ ms},$$
-$$\tau_{D2}=11356(1\times10^{-6})\approx11.36\text{ ms}.$$
+$$\tau_{D1}=11348(140.1\times10^{-9})\approx1.590\text{ ms},$$
+$$\tau_{D2}=11348(1\times10^{-6})\approx11.35\text{ ms}.$$
 
 Larger capacitors improve low-frequency transmission but store more charge for the same voltage. Their interaction with the resistances can make some startup terms decay more slowly.
 
@@ -179,18 +181,22 @@ At five time constants, $e^{-5}=0.00674$: 0.674% of that individual decay term r
 
 ## 11. Compare calculations and evidence honestly
 
-| Quantity | Version 1 | Version 2 |
+The current calculation uses **the same gm = 8.340 mS and ro = 36 kΩ in both designs**. Changing only CG and CD is the capacitor experiment.
+
+| Quantity | Original | Corrected |
 |---|---:|---:|
-| Simplified-model midband gain | 19.45 dB | 19.45 dB |
-| Simplified-model lower cutoff | 183.98 Hz | 83.13 Hz |
-| Historical AC evidence | Cursor at 190.694 Hz is near the lower crossing | Cursor at 101.836 Hz is near the lower crossing |
-| Author's description of cutoff | Around 200 Hz | Around 100 Hz; reported hand result about 102 Hz |
-| Hand-model 1 kHz output, 2 mV peak input | 37.06 mV peak-to-peak | 37.42 mV peak-to-peak |
-| Slowest hand-model time constant | About 1.84 ms | About 11.39 ms |
+| Shared-model 1 kHz gain magnitude | 19.7985 dB | 19.8825 dB |
+| Shared-model 1 kHz output, 2 mV peak input | 19.5414 mV peak | 19.7312 mV peak |
+| Shared-model load-current amplitude | 1.95414 µA | 1.97312 µA |
+| Historical lower-edge cursor | 190.694 Hz, 16.356329 dB | 101.83585 Hz, 16.472597 dB |
+| Handwritten AC and transient work | Available | Available on existing pages 23–38 |
+| Identified transient screenshot in this collection | Available | Still to identify |
 
-The [Python code](scripts/analyze.py) evaluates the hand-model equations for both capacitor sets. These are predictions, not new BSIM simulations. The exact 102 Hz hand substitution still needs to be added. The displayed AC cursors are near cutoff; use the midband gain from each same run to measure its exact half-power crossing.
+[Reproduce the current comparison](scripts/compare_designs.py) · [Full amplitudes and phases](results/shared-hand-model.md) · [Time-constant status](comparison.md#5-time-constants-and-startup).
 
-The original Draft6 file has an unconnected bulk terminal. Both versions must use the same defined bulk connection before we make a final physical comparison. Grounding the bulk is a separate correction, not part of the capacitor experiment. Keep the original evidence and label any corrected reruns clearly.
+The older square-law script predicts 183.98 Hz and 83.13 Hz using gm ≈ 7.865 mS and ro ≈ 42.74 kΩ. That separate model remains in the historical worked notes; it must not be mixed with the notebook parameter set. The reported 102 Hz hand result still needs its complete substitution. Displayed AC cursors are near cutoff; the exact crossing requires the midband reference from each same run.
+
+The historical ASCs have an unconnected bulk terminal. The later bulk-grounded DC checks for both capacitor sets are indexed separately. Bulk grounding changes the bias and requires a separate set of small-signal parameters and matched AC/transient evidence. It is not part of the capacitor-only comparison.
 
 ## 12. The reason for the change, in simple words
 

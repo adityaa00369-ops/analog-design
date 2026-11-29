@@ -1,4 +1,8 @@
-"""Analytical model of the 1.8 V common-source amplifier. All values are SI."""
+"""Historical square-law model of the 1.8 V amplifier; all values are SI.
+
+This derives its own gm/ro. Use compare_designs.py for the current comparison
+with the SAME notebook gm=8.340 mS and ro=36 kohm in both capacitor designs.
+"""
 import numpy as np
 from scipy.linalg import eigvals
 from scipy.optimize import brentq
@@ -56,6 +60,7 @@ def response(cg, cd):
 
 
 def main():
+    print("Historical square-law model: different from the shared notebook gm/ro comparison.")
     print(f"ID={ID*1e6:.3f} uA; VG={VG:.6f} V; VS={RS*ID:.6f} V; "
           f"VD={VDD-RD*ID:.6f} V; VDS={VDS:.6f} V; VOV={VOV:.6f} V")
     print(f"gm={GM*1e3:.4f} mS; gds={GDS*1e6:.4f} uS; "

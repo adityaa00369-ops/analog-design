@@ -1,5 +1,7 @@
 # 1.8 V common-source amplifier — worked design notes
 
+> **Historical model notice (29 November 2026):** The numerical square-law calculation in this document derives gm ≈ 7.865 mS and ro ≈ 42.74 kΩ. It is retained as a separate analytical exercise. The author's current original/corrected capacitor comparison uses **gm = 8.340 mS and ro = 36 kΩ for both designs**; see [the complete comparison](comparison.md) and [its reproducible results](results/shared-hand-model.md). Corrected-design handwritten AC/transient work already exists on pages 23–38. Different gm/ro assumptions must not be assigned to the two capacitor designs.
+
 Read Sections 1–5 first. Then read [why the capacitors changed](capacitor-revision.md), followed by Sections 6–10. The numerical AC and startup example below uses Version 2; the linked comparison covers both versions. They show the design choices, calculations, and simulation results. Links lead to the matching [handwritten notes](notes/README.md). Some notebook values have been corrected in the typed notes.
 
 ## 1. What I wanted to build
@@ -307,7 +309,7 @@ provided the bracket is positive. This shows why even a pole frequency and a −
 
 ### What can be reported for this design
 
-The selected screenshot reaches 1 GHz. The gain is still about 18.6 dB there, above the roughly 16.6 dB half-power level. **The shown sweep therefore does not locate the upper cutoff; it supports fH greater than 1 GHz within the shown simulation.** There is no verified numerical fH hand/SPICE match to report yet.
+The selected screenshot reaches 1 GHz. The gain is still about 18.6 dB there, above the roughly 16.6 dB half-power level. **That particular sweep does not locate the upper cutoff; it supports fH greater than 1 GHz within that simulation.** Later captures are now indexed in [additional evidence](results/additional-evidence.md): original and corrected capacitor cursors near 1.97 GHz and 1.93 GHz respectively. They are near the half-power level, not an independently verified exact hand/SPICE match.
 
 To substitute actual numbers into the matrix, obtain gm, gds, the capacitance data at the bias point, the bulk connection, and any source/load parasitics. For a full model, keep the source and bulk nodes and use the simulator's full conductance and charge-derivative matrices. Do not treat all BSIM capacitance entries as interchangeable two-terminal capacitors.
 

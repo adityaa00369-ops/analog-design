@@ -1,6 +1,6 @@
 # Original handwritten amplifier notes
 
-Start with the [typed worked notes](../design-calculations.md). Use the table below to find the matching notebook pages by topic. Page numbers identify photos and follow the appendix grouping. The typed notes set the reading sequence.
+Start with the [complete original/corrected comparison](../comparison.md) and the [additional notebook collections](additional-collections.md). The earlier typed sizing model remains in [worked notes](../design-calculations.md). Use the table below to find the matching notebook pages by topic. Page numbers identify photos and follow the appendix grouping. The typed notes set the reading sequence.
 
 | If you are reading about… | Open these handwritten pages |
 |---|---|
@@ -56,6 +56,8 @@ These photos preserve the author’s original hand work, including crossed-out w
 
 ## Startup and signal flow from input to load
 
+**Corrected capacitors: CG = 123 nF and CD = 1 µF.** These AC and transient calculations are already available; they are not missing. They preserve the original working and still need numerical reconciliation where assumptions or arithmetic differ. The [shared-parameter comparison](../comparison.md) uses gm = 8.340 mS and ro = 36 kΩ for both designs.
+
 | Page | What to follow | Original upload |
 |---|---|---|
 | [23](original-pages/23-175808.jpg) | Input RC network and amplifier schematic | `IMG20260414175808.jpg` |
@@ -83,3 +85,7 @@ These photos preserve the author’s original hand work, including crossed-out w
 - The cutoff calculation uses the combined nodal response, including the source bypass pole and zero.
 - The starting capacitor voltages set the extra terms seen during startup. The current sign depends on the chosen current direction.
 - The small-signal output resistance connects between drain and source. The corrected analysis states when the source is approximated as AC ground.
+
+## New collections and status
+
+[Open the additional notebook index](additional-collections.md) for the 21 original-capacitor transient pages, nine capacitor-correction pages and five corrected-design LTspice screen photographs. The [comparison table](../comparison.md) distinguishes preserved notebook calculations, consistent recalculation and actual simulation readings.

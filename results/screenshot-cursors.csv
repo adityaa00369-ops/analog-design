@@ -1,0 +1,36 @@
+design,topic,path,source,cursor_x,cursor_y,unit
+Original,"Drain V(n003), initial DC level",results/screenshots/original-currents/01-drain-initial.png,image(20261122-122101).png,0 s,1.1598307,V
+Original,"I(RD), later cursor",results/screenshots/original-currents/02-rd-later.png,image(20261122-125817).png,25 ms,470.72502,µA
+Original,"I(RD), initial current",results/screenshots/original-currents/03-rd-initial.png,image(20261122-125935).png,0 s,457.26378,µA
+Original,"I(CD), later cursor",results/screenshots/original-currents/04-cd-later.png,image(20261122-130103).png,24.972437 ms,1.8674126,µA
+Original,"Source V(n008), later cursor",results/screenshots/original-currents/05-source-later.png,image(20261122-130346).png,25.222469 ms,99.796765,mV
+Original,"I(RS), later cursor",results/screenshots/original-currents/06-rs-later.png,image(20261122-130507).png,25.221976 ms,457.78359,µA
+Original,"I(RS), initial current",results/screenshots/original-currents/07-rs-initial.png,image(20261122-130601).png,0 s,457.26378,µA
+Original,"I(CS), later cursor",results/screenshots/original-currents/08-cs-later.png,image(20261122-130719).png,24.986256 ms,15.316838,µA
+Original,"Id(CMOSN1), early cursor",results/screenshots/original-currents/09-mos-drain-early.png,image(20261127-121616).png,165.56291 µs,449.87526,µA
+Original,"Id(CMOSN1), later cursor",results/screenshots/original-currents/10-mos-drain-later.png,image(20261127-121857).png,8.995585 ms,472.75693,µA
+Original,"I(RD), initial cursor; use image for exact value",results/screenshots/original-currents/11-rd-initial-wide.png,image(20261127-122215).png,,,
+Original,"I(CD), initial current approximately zero",results/screenshots/original-currents/12-cd-initial.png,image(20261127-122326).png,0 s,≈ 0,A
+Original,"I(CD), positive cursor",results/screenshots/original-currents/13-cd-peak.png,image(20261127-122444).png,13.977901 ms,1.8795481,µA
+Original,"I(R5), positive cursor",results/screenshots/original-currents/14-load-peak.png,image(20261127-122619).png,15.469613 ms,1.8692098,µA
+Original,"I(RS), DC level plus small ripple",results/screenshots/original-currents/15-rs-ripple.png,image(20261127-122905).png,50.166852 ms,457.75097,µA
+Original,"I(CS), later cursor",results/screenshots/original-currents/16-cs-current.png,image(20261127-123013).png,48.980716 ms,15.371696,µA
+Original,Gate initial voltage,results/screenshots/original-currents/17-gate-initial.png,"vg at t=o , .png",0 s,638.29786,mV
+Original,"Gate waveform near 5τ; 24.7 nF schematic, not corrected 123 nF",results/screenshots/original-currents/18-gate-settling.png,"time contstant 5tau , 7.9 msec stable .png",,,
+Original,Original-capacitor schematic in Draft6 window,results/screenshots/original-april/schematic.png,Screenshot 2026-04-02 162906(1).png,,,
+Original,Original-capacitor operating point,results/screenshots/original-april/op.png,Screenshot 2026-04-02 163049(1).png,,,
+Original,Original-capacitor low-frequency AC cursor,results/screenshots/original-april/ac.png,Screenshot 2026-04-02 163152(1).png,,,
+Original,Original-capacitor drain resistor transient,results/screenshots/original-april/rd-transient.png,Screenshot 2026-04-02 163317(1).png,,,
+Original,Original-capacitor drain voltage transient,results/screenshots/original-april/drain-transient.png,Screenshot 2026-04-02 163412(1).png,,,
+Original,"Far high-frequency cursor, not half-power crossing",results/screenshots/high-frequency/original-far-cursor.png,image(20261110-183014).png,28.440196 GHz,7.5794623,dB
+Original,High-frequency cursor near half-power level,results/screenshots/high-frequency/original-near-crossing.png,image(20261110-183029).png,1.9696181 GHz,16.565821,dB
+Corrected,High-frequency cursor near half-power level,results/screenshots/high-frequency/corrected-near-crossing.png,image(20261110-184045).png,1.9342689 GHz,16.640174,dB
+Corrected,"Far high-frequency cursor, not half-power crossing",results/screenshots/high-frequency/corrected-far-cursor.png,image(20261110-184236).png,48.461099 GHz,7.3998465,dB
+Bulk-grounded check,Corrected capacitors with different bulk connection; separate bias case,results/screenshots/bulk-check/corrected-op.png,image(20261111-100626).png,,,
+Bulk-grounded check (original capacitors),Original capacitors with bulk grounded; same DC result as corrected-capacitor bulk-grounded check,results/screenshots/bulk-check/original-op.png,image(20261111-100652).png,,,
+Historical sizing,Earlier sizing Python output; not current common-parameter AC result,results/screenshots/historical-sizing/python-output.png,Screenshot 2026-04-02 170522(1).png,,,
+Corrected,Gate V(n006),notes/supplementary-pages/01.jpg,IMG20260414180026.jpg,50 ms,640.28822,mV
+Corrected,Source V(n008) and I(RS); current cursor selected,notes/supplementary-pages/02.jpg,IMG20260414181935.jpg,50.278707 ms,457.74324,µA
+Corrected,I(CS),notes/supplementary-pages/03.jpg,IMG20260414181952.jpg,49.972452 ms,15.576913,µA
+Corrected,I(RD),notes/supplementary-pages/04.jpg,IMG20260414195921.jpg,18 ms,470.51317,µA
+Corrected,Output V(n004) and I(CD),notes/supplementary-pages/05.jpg,IMG20260414200117(1).jpg,0–36 ms displayed,,
