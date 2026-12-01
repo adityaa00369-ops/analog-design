@@ -1,0 +1,7 @@
+Original coupling capacitors - bulk grounded - T58F BSIM3
+.param CGVAL=24.7n CDVAL=140.1n
+.include "common-source.inc"
+.op
+.ac dec 300 1 10G
+.tran 2u 100m 0 2u
+.end

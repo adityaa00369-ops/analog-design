@@ -41,6 +41,6 @@ For each row, x(t) = amplitude × cos(2π × 1000 × t + phase), after startup h
 
 The gate τ is exact within this ideal-input, negligible-gate-current model. The output estimate assumes the source is at AC ground.
 RS CS = 4.8178 ms in both designs is a branch RC product, not the complete amplifier's source settling time.
-Do not assign any of these τ values to every node. The full coupled startup calculation and its initial conditions remain a separate task.
+Do not assign any of these τ values to every node. The [three-pole startup calculation](../scripts/startup_model.py) and [shared-parameter pole/coefficient results](shared-startup.json) state the initial conditions explicitly.
 
 See [the comparison and evidence status](../comparison.md) for notebook values, DC offsets and simulation cursor readings.

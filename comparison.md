@@ -1,6 +1,6 @@
 # Original and corrected capacitor designs: complete comparison
 
-This page assembles the available calculations and simulation evidence as of 29 November 2026. **Both designs already have handwritten AC and transient work.** The earlier claim that corrected-design calculations were missing was wrong.
+This page preserves the historical calculations and simulation evidence assembled on 29 November 2026. For the 1 December reproducible bulk-grounded run, see [the new validation report](results/bulk-grounded/README.md). **Both designs already have handwritten AC and transient work.** The earlier claim that corrected-design calculations were missing was wrong.
 
 Use **Original** and **Corrected** throughout this comparison. Older repository pages call these Version 1 and Version 2 respectively; design numbers used in conversation were different. The capacitor values identify the circuit reliably. “Corrected” here means the coupling capacitors were changed, not that the MOS bulk connection was changed.
 
@@ -145,11 +145,11 @@ These are instantaneous readings and waveform evidence, not fitted peak amplitud
 | Isolated output 5τ | 7.9490 ms | 56.7380 ms | Same approximation |
 | RS CS | 4.8178 ms | 4.8178 ms | Branch RC product; not the active source-node settling time |
 | Handwritten transient expressions | Present | Present | Retained for review |
-| Fully reconciled startup using the shared gm/ro and matching initial state | Pending | Pending | Separate follow-up; not claimed complete here |
+| Three-pole startup using the shared gm/ro and stated initial state | Calculated | Calculated | [Reproducible linear model](scripts/startup_model.py) and [pole/coefficient data](results/shared-startup.json); historical waveform-by-waveform matching remains separate |
 
 Larger CG and CD reduce coupling loss at low frequency and increase the associated RC time scales. CS stays the same, but this does not mean the complete source waveform is identical: it is driven by the rest of the circuit.
 
-The notebook teaching form is DC + steady sinusoid + A exp(−t/τ). It is useful for an isolated first-order network. In the complete amplifier, more than one decay term can appear. The older script already explores multiple poles for its **different parameter set**. Those results are retained as historical analysis, not substituted for a checked same-parameter transient comparison. Initial conditions must match the chosen LTspice settings before comparing startup coefficients.
+The notebook teaching form is DC + steady sinusoid + A exp(−t/τ). It is useful for an isolated first-order network. In the complete amplifier, more than one decay term can appear. The older script already explores multiple poles for its **different parameter set**. Those older results are retained as historical analysis. The new [shared-parameter startup calculation](results/shared-startup.json) uses gm = 8.340 mS, ro = 36 kΩ and a cosine source initialized at its +2 mV starting value. It does not silently substitute the older square-law parameters. Exact matching to a historical waveform requires that run’s initial conditions and raw data.
 
 ## 6. Frequency-response evidence
 
@@ -176,10 +176,10 @@ The overall lower cutoff moved from roughly 200 Hz toward roughly 100 Hz. Each c
 | Separate DC offsets, AC amplitudes and cursor readings | Complete in these tables |
 | Preserve both bulk-grounded DC checks separately | Complete |
 | Identify corrected-capacitor transient evidence alongside its notebook work | Complete: five screen photographs linked; exact waveform fitting remains open |
-| Reconcile older notebook arithmetic and exact multi-pole startup/initial conditions | Still open |
-| Extract actual BSIM small-signal parameters and verify exact cutoff crossings | Still open |
+| Correct typed arithmetic and derive multi-pole startup | [Corrections recorded](results/technical-corrections.md); shared-model poles and initial-state coefficients calculated; original photos preserved |
+| Extract BSIM parameters and find same-run half-power crossings | Complete for the [new bulk-grounded ngspice cases](results/bulk-grounded/README.md); not a retroactive rerun of historical floating-bulk screenshots |
 
-No LTspice rerun was performed for this assembly. The historical schematics, notebook photos and older analytical model are preserved. [The source manifest](results/source-manifest.csv) maps each added image to its original filename and SHA-256 checksum.
+No LTspice rerun was performed for this assembly. New ngspice operating-point, AC and transient runs were added on 1 December in the separate bulk-grounded report. The historical schematics, notebook photos and older analytical model are preserved. [The source manifest](results/source-manifest.csv) maps each added image to its original filename and SHA-256 checksum.
 
 Reproduce the common-parameter tables with:
 

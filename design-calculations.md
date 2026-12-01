@@ -1,5 +1,7 @@
 # 1.8 V common-source amplifier — worked design notes
 
+**Historical analysis.** The [new bulk-grounded verification](results/bulk-grounded/README.md) uses the supplied model and a different, explicitly documented bias. Read [the technical corrections](results/technical-corrections.md) before treating handwritten approximations as exact results.
+
 > **Historical model notice (29 November 2026):** The numerical square-law calculation in this document derives gm ≈ 7.865 mS and ro ≈ 42.74 kΩ. It is retained as a separate analytical exercise. The author's current original/corrected capacitor comparison uses **gm = 8.340 mS and ro = 36 kΩ for both designs**; see [the complete comparison](comparison.md) and [its reproducible results](results/shared-hand-model.md). Corrected-design handwritten AC/transient work already exists on pages 23–38. Different gm/ro assumptions must not be assigned to the two capacitor designs.
 
 Read Sections 1–5 first. Then read [why the capacitors changed](capacitor-revision.md), followed by Sections 6–10. The numerical AC and startup example below uses Version 2; the linked comparison covers both versions. They show the design choices, calculations, and simulation results. Links lead to the matching [handwritten notes](notes/README.md). Some notebook values have been corrected in the typed notes.
@@ -355,4 +357,4 @@ The hand method explains the inverting gain, DC bias, low-frequency loss and sta
 
 The original Draft6 ASC and model text have now been supplied. Next add the complete 102 Hz hand substitution, extract the MOS small-signal data, and rerun both versions with the same defined bulk connection. Use separate AC and transient results for each capacitor set. Later high-frequency screenshots show a cursor near 1.93 GHz for Version 2, but the exact half-power crossing and corrected-circuit result still need checking.
 
-For background on transistor current gain and frequency response, see [Boris Murmann's open circuit notes](https://bmurmann.github.io/COCOA/contents/partI/partI.3.html). The equations above state their own simplifications; they do not replace the missing model data.
+For background on transistor current gain and frequency response, see [Boris Murmann's open circuit notes](https://bmurmann.github.io/COCOA/contents/partI/partI.3.html). The equations above state their own simplifications; they do not replace the [supplied BSIM model and extracted operating-point data](results/bulk-grounded/README.md).

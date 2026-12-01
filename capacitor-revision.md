@@ -1,5 +1,7 @@
 # Why I changed the coupling capacitors
 
+**Historical analysis.** The [new bulk-grounded verification](results/bulk-grounded/README.md) uses the supplied model and a different, explicitly documented bias. Read [the technical corrections](results/technical-corrections.md) before treating handwritten approximations as exact results.
+
 [Complete comparison and evidence status](comparison.md) · [Original correction notebook](notes/additional-collections.md#why-the-capacitors-were-corrected). Original = legacy Version 1; Corrected = legacy Version 2. Both use gm = 8.340 mS and ro = 36 kΩ in the current hand comparison.
 
 ## 1. One amplifier, two capacitor versions
@@ -190,7 +192,7 @@ The current calculation uses **the same gm = 8.340 mS and ro = 36 kΩ in both de
 | Shared-model load-current amplitude | 1.95414 µA | 1.97312 µA |
 | Historical lower-edge cursor | 190.694 Hz, 16.356329 dB | 101.83585 Hz, 16.472597 dB |
 | Handwritten AC and transient work | Available | Available on existing pages 23–38 |
-| Identified transient screenshot in this collection | Available | Still to identify |
+| Identified transient screenshot in this collection | Available | Available: [five corrected-capacitor screen photographs](results/additional-evidence.md#corrected-capacitor-transient-screen-photographs) |
 
 [Reproduce the current comparison](scripts/compare_designs.py) · [Full amplitudes and phases](results/shared-hand-model.md) · [Time-constant status](comparison.md#5-time-constants-and-startup).
 

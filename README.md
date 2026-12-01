@@ -1,69 +1,65 @@
 # 1.8 V common-source NMOS amplifier
 
-This project follows one amplifier through its original and corrected coupling-capacitor designs. It brings together handwritten calculations, LTspice circuit files, screenshots and reproducible hand-model calculations.
+An analog-design learning project by Aditya: hand calculations, capacitor selection, LTspice evidence, and reproducible BSIM3 simulations. The study follows the input signal through the gate, transistor, source bypass and output load, including DC bias, AC currents, phase and startup.
 
-**Start with the [complete comparison](comparison.md): circuit values, DC bias, AC voltages and currents, time constants, simulation readings, and what remains to verify.** Both designs already have handwritten AC and transient work.
+**Start with the [checked bulk-grounded results](results/bulk-grounded/README.md).** They include the supplied model, runnable circuits, extracted small-signal parameters, AC and transient data, and explicit limitations. The [historical comparison](comparison.md) preserves the earlier calculations and screenshots.
 
-## The two designs
+## What the verification found
 
-| Part or parameter | Original | Corrected |
+The archived LTspice schematics had a floating bulk terminal. New circuits explicitly ground it. This changes the operating point, so the historical approximately 20 dB results cannot be reused for the new circuit.
+
+| Nominal simulation, ngspice 44.2 at 27 °C | Original capacitors | Corrected capacitors |
 |---|---:|---:|
-| Input capacitor CG | 24.7 nF | 123 nF |
-| Output capacitor CD | 140.1 nF | 1 µF |
-| Source capacitor CS | 22.10 µF | 22.10 µF |
-| Shared hand-analysis gm | 8.340 mS | 8.340 mS |
-| Shared hand-analysis ro | 36 kΩ | 36 kΩ |
-| Supply, resistors and transistor size | Same 1.8 V amplifier | Same |
+| CG / CD | 24.7 nF / 140.1 nF | 123 nF / 1 µF |
+| CS | 22.10 µF | 22.10 µF |
+| DC drain current | 335.991 µA | 335.991 µA |
+| Midband gain | 16.324 dB | 16.324 dB |
+| Lower half-power frequency | 180.46 Hz | 76.63 Hz |
+| Output at 1 kHz, 2 mV peak input | 12.932 mV peak | 13.059 mV peak |
+| Total DC supply power | 0.6163 mW | 0.6163 mW |
 
-The goal was about 20 dB gain, a lower cutoff near 100 Hz, operation through 100 kHz and DC power below 1 mW with a 10 kΩ load. The original coupling capacitors gave a lower cutoff around 200 Hz in the historical simulations. Increasing CG and CD moved it toward 100 Hz. The associated RC time scales became longer.
+The new DC results match the uploaded bulk-grounded DC screenshots to their displayed precision. The AC output amplitude and a late-time transient fit agree within 0.01%. [Settings, warnings, equations and checks](results/bulk-grounded/README.md).
 
-Older repository pages call the original design **Version 1** and the corrected design **Version 2**. Conversation design numbers were different; use the capacitor values to identify each circuit. “Corrected” means the capacitor revision. The bulk-grounding check is a separate circuit change.
+**Target status:** the capacitor revision improves low-frequency transmission and the nominal power is below 1 mW. The original approximately 20 dB gain target is **not met after grounding the bulk**. Reaching it needs another design iteration. The simulation supports operation through 100 kHz under the stated ideal-source/load assumptions; it is not hardware or layout validation.
 
-## Read in this order
+![Bulk-grounded circuit](simulations/bulk-grounded.svg)
 
-1. [Complete original/corrected comparison and evidence status](comparison.md).
-2. [Why the coupling capacitor values changed](capacitor-revision.md).
-3. [New notebook collections: original transient analysis and capacitor correction](notes/additional-collections.md).
-4. [Earlier handwritten pages 01–38, including corrected-design work on pages 23–38](notes/README.md).
-5. [Earlier simulation evidence](results/evidence.md) and [additional current, frequency and bulk-check screenshots](results/additional-evidence.md).
-6. [Historical LTspice schematics and simulation instructions](simulations/README.md).
-7. [Earlier sizing and square-law analysis](design-calculations.md), retained as a separately labelled model.
+![Original and corrected capacitor response](results/bulk-grounded/bode.svg)
 
-## Current numerical comparison
+## Keep the three kinds of evidence separate
 
-For a 2 mV peak, 1 kHz cosine input, the shared gm/ro hand model gives:
+| Case | Meaning |
+|---|---|
+| Historical LTspice screenshots and original ASCs | Original record; floating-bulk ASCs, approximately 457.264 µA historical bias. Separate later bulk-grounded DC screenshots also exist. |
+| Shared notebook hand model | Same **gm = 8.340 mS and ro = 36 kΩ for both capacitor sets**; omits body effect and internal MOS capacitances. |
+| New bulk-grounded BSIM3 runs | Explicit bulk and parasitic assumptions; extracted gm = 5.675398 mS, ro = 19.145500 kΩ and gmb = 1.510806 mS, identical for both capacitor sets. |
 
-| Peak AC quantity | Original | Corrected |
-|---|---:|---:|
-| Output voltage | 19.541 mV | 19.731 mV |
-| MOS drain current | 15.991 µA | 16.068 µA |
-| Output/load current | 1.954 µA | 1.973 µA |
-| Source-capacitor current | 15.982 µA | 16.060 µA |
-| Gate time constant | 1.594 ms | 7.938 ms |
+“Corrected” means the coupling-capacitor revision. Bulk grounding is a separate change. The new extracted values do not replace the notebook values in the historical hand comparison. Older version numbers were used inconsistently in conversation; identify a design by its capacitor values.
 
-These are **hand-model results**, not new LTspice runs. The historical screenshots show about 457.264 µA DC drain current and about 0.835 mW total supply power. The output signal is in millivolts; current plots with a DC offset must not be read as AC amplitude alone.
+The supplied T58F BSIM3v3.1 model is identified by the author as TSMC 180 nm. Both NMOS and PMOS cards are included unchanged numerically. Its flicker-noise coefficients were copied from another process according to the original comments; noise is not validated here.
 
-[Full amplitudes, phases and RC estimates](results/shared-hand-model.md) · [CSV table](results/shared-hand-model.csv).
+## Reproduce
 
-## Reproduce the calculations
-
-The current comparison uses the same notebook gm and ro for both capacitor sets:
-
-```bash
-python scripts/compare_designs.py --write
-```
-
-The earlier square-law analysis uses a different parameter set (gm ≈ 7.865 mS, ro ≈ 42.74 kΩ). It remains available for historical comparison:
+Install ngspice and Python, then run:
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/analyze.py
+python scripts/run_spice.py
+python scripts/compare_designs.py --write
+python scripts/startup_model.py
 ```
 
-[Earlier analytical output](results/analytical-values.txt). Do not treat the parameter difference between these two scripts as a difference between the two capacitor designs.
+The first command after installation regenerates the **new BSIM3 results**. The next two regenerate the **shared notebook-model comparison and three-pole startup calculation**. [Simulation instructions and LTspice circuit files](simulations/README.md).
 
-## Evidence status
+LTspice has not been rerun for the new circuits here. The new ngspice results are clearly labelled and a cross-simulator check remains useful. No process-corner, temperature, layout or noise validation is claimed.
 
-The November assembly adds **30 notebook photographs and 35 simulation images (30 screenshots plus five screen photographs)**, with [original filenames and checksums](results/source-manifest.csv). Original image bytes and earlier material are preserved.
+## Explore the work
 
-Corrected-design calculations and DC/AC/transient evidence are present. [Five corrected-capacitor transient screen photographs](results/additional-evidence.md#corrected-capacitor-transient-screen-photographs) show the gate, source/RS, CS current, RD current and output/CD current. Exact startup reconciliation, extracted BSIM small-signal parameters and same-run half-power crossings remain open. The separate bulk-grounded DC screenshots for both capacitor designs show approximately 335.991 µA; they are indexed separately from the approximately 457.264 µA historical comparison. No new LTspice simulation was run during this assembly.
+1. [New bulk-grounded validation: targets, data, plots and limitations](results/bulk-grounded/README.md).
+2. [Original/corrected historical comparison](comparison.md) and [why the capacitors changed](capacitor-revision.md).
+3. [Checked corrections to the handwritten approximations](results/technical-corrections.md).
+4. [Earlier handwritten pages 01–38](notes/README.md), including corrected-design work on pages 23–38, and [additional notebook collections](notes/additional-collections.md).
+5. [Earlier simulation evidence](results/evidence.md), [additional screenshots](results/additional-evidence.md) and [source-image manifest](results/source-manifest.csv).
+6. [Earlier square-law sizing analysis](design-calculations.md), retained as a separate historical model.
+
+The November collection contains **30 added notebook photographs and 35 simulation images**, including five corrected-capacitor transient screen photographs. All 65 image files and the earlier material are preserved. Original handwritten mistakes remain visible as part of the design history; the typed corrections identify which equations and results to use.
