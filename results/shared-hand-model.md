@@ -8,7 +8,7 @@ The model includes finite ro between drain and source. It omits body effect and 
 All amplitudes are **peak AC amplitudes**, with no DC offset. Phase is relative to the input cosine.
 For each row, x(t) = amplitude × cos(2π × 1000 × t + phase), after startup has settled.
 
-| Quantity | Unit | Original peak | Original phase (°) | Corrected peak | Corrected phase (°) |
+| Quantity | Unit | Draft14 peak | Draft14 phase (°) | Draft6 peak | Draft6 phase (°) |
 |---|---|---:|---:|---:|---:|
 | v_g | mV | 1.990106 | 5.701469 | 1.999598 | 1.148569 |
 | v_s | mV | 0.115098 | -79.055609 | 0.115655 | -83.630656 |
@@ -27,7 +27,7 @@ For each row, x(t) = amplitude × cos(2π × 1000 × t + phase), after startup h
 
 ## Gain and isolated RC estimates
 
-| Quantity | Original | Corrected |
+| Quantity | Draft14 | Draft6 |
 |---|---:|---:|
 | 1 kHz voltage gain magnitude (V/V) | 9.770676 | 9.865602 |
 | 1 kHz voltage gain magnitude (dB) | 19.798493 | 19.882471 |
@@ -41,6 +41,6 @@ For each row, x(t) = amplitude × cos(2π × 1000 × t + phase), after startup h
 
 The gate τ is exact within this ideal-input, negligible-gate-current model. The output estimate assumes the source is at AC ground.
 RS CS = 4.8178 ms in both designs is a branch RC product, not the complete amplifier's source settling time.
-Do not assign any of these τ values to every node. The [three-pole startup calculation](../scripts/startup_model.py) and [shared-parameter pole/coefficient results](shared-startup.json) state the initial conditions explicitly.
+These isolated RC estimates are not a fit to the complete amplifier's startup waveform.
 
 See [the comparison and evidence status](../comparison.md) for notebook values, DC offsets and simulation cursor readings.

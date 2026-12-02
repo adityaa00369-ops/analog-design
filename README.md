@@ -1,65 +1,52 @@
 # 1.8 V common-source NMOS amplifier
 
-An analog-design learning project by Aditya: hand calculations, capacitor selection, LTspice evidence, and reproducible BSIM3 simulations. The study follows the input signal through the gate, transistor, source bypass and output load, including DC bias, AC currents, phase and startup.
+An analog design project using a TSMC 180 nm NMOS model: from specifications and Python-assisted transistor sizing to hand calculations and LTspice DC, AC and transient analysis.
 
-**Start with the [checked bulk-grounded results](results/bulk-grounded/README.md).** They include the supplied model, runnable circuits, extracted small-signal parameters, AC and transient data, and explicit limitations. The [historical comparison](comparison.md) preserves the earlier calculations and screenshots.
+The main design lesson is the lower-cutoff correction. **Draft14**, the original design, gave a lower cutoff around **200 Hz** instead of the intended **100 Hz**. Increasing the input and output coupling capacitors in **Draft6** moved the lower edge toward the target. The notes and simulation screenshots document both designs.
 
-## What the verification found
+## Design targets
 
-The archived LTspice schematics had a floating bulk terminal. New circuits explicitly ground it. This changes the operating point, so the historical approximately 20 dB results cannot be reused for the new circuit.
+| Parameter | Target or design choice |
+|---|---:|
+| Supply | 1.8 V |
+| Midband voltage gain | Approximately 20 dB (10 V/V) |
+| Lower cutoff | Approximately 100 Hz |
+| Intended operating band | 100 Hz–100 kHz |
+| DC power budget | 1 mW |
+| Load resistance | 10 kΩ |
+| Initial drain-current sizing target | Approximately 556 µA |
+| Transient test input | 2 mV peak at 1 kHz |
 
-| Nominal simulation, ngspice 44.2 at 27 °C | Original capacitors | Corrected capacitors |
+The initial current target came from the power budget. The recorded DC operating current is about 457 µA; total supply power, including the gate divider, is about 0.835 mW.
+
+## Work carried out
+
+1. Selected a common-source NMOS amplifier with a gate-bias divider, drain and source resistors, coupling capacitors and a source-bypass capacitor.
+2. Used parameters from the TSMC 180 nm model and Python-assisted **gm/ID sizing and a transit-frequency estimate** to choose the transistor size and design transconductance.
+3. Calculated and selected the resistor and capacitor values, then checked the DC operating point in LTspice.
+4. Compared the AC gain and frequency response with the design targets.
+5. Investigated the lower-cutoff mismatch and revised the coupling capacitors.
+6. Calculated and compared gate, drain, source and load voltages and currents, including phase, DC offsets, capacitor current and RC settling, against transient screenshots for both designs.
+
+## What changed
+
+| Item | Draft14: original | Draft6: corrected capacitors |
 |---|---:|---:|
-| CG / CD | 24.7 nF / 140.1 nF | 123 nF / 1 µF |
-| CS | 22.10 µF | 22.10 µF |
-| DC drain current | 335.991 µA | 335.991 µA |
-| Midband gain | 16.324 dB | 16.324 dB |
-| Lower half-power frequency | 180.46 Hz | 76.63 Hz |
-| Output at 1 kHz, 2 mV peak input | 12.932 mV peak | 13.059 mV peak |
-| Total DC supply power | 0.6163 mW | 0.6163 mW |
+| Input capacitor CG | 24.7 nF | 123 nF |
+| Output capacitor CD | 140.1 nF | 1 µF |
+| Source bypass CS | 22.10 µF | 22.10 µF |
+| Lower edge in the supplied AC plots | Around 200 Hz | Around 100 Hz |
+| Supply, transistor size and resistors | Same | Same |
 
-The new DC results match the uploaded bulk-grounded DC screenshots to their displayed precision. The AC output amplitude and a late-time transient fit agree within 0.01%. [Settings, warnings, equations and checks](results/bulk-grounded/README.md).
+Both hand analyses use **gm = 8.340 mS and ro = 36 kΩ**. The frequency figures are approximate readings of the supplied plots; the [comparison](comparison.md) links the actual cursors.
 
-**Target status:** the capacitor revision improves low-frequency transmission and the nominal power is below 1 mW. The original approximately 20 dB gain target is **not met after grounding the bulk**. Reaching it needs another design iteration. The simulation supports operation through 100 kHz under the stated ideal-source/load assumptions; it is not hardware or layout validation.
+## Explore the project
 
-![Bulk-grounded circuit](simulations/bulk-grounded.svg)
+- [Design calculations](design-calculations.md) — specifications, Python sizing evidence, transistor and resistor choices.
+- [Lower-cutoff correction](capacitor-revision.md) — why the original capacitor choices missed the target and how they changed.
+- [Draft14 and Draft6 comparison](comparison.md) — DC, AC, transient currents and voltages, and time constants.
+- [Handwritten notes](notes/README.md) and [additional calculations](notes/additional-collections.md).
+- [Simulation screenshots](results/evidence.md) and [additional current plots](results/additional-evidence.md).
+- [LTspice schematics and supplied model](simulations/README.md).
 
-![Original and corrected capacitor response](results/bulk-grounded/bode.svg)
-
-## Keep the three kinds of evidence separate
-
-| Case | Meaning |
-|---|---|
-| Historical LTspice screenshots and original ASCs | Original record; floating-bulk ASCs, approximately 457.264 µA historical bias. Separate later bulk-grounded DC screenshots also exist. |
-| Shared notebook hand model | Same **gm = 8.340 mS and ro = 36 kΩ for both capacitor sets**; omits body effect and internal MOS capacitances. |
-| New bulk-grounded BSIM3 runs | Explicit bulk and parasitic assumptions; extracted gm = 5.675398 mS, ro = 19.145500 kΩ and gmb = 1.510806 mS, identical for both capacitor sets. |
-
-“Corrected” means the coupling-capacitor revision. Bulk grounding is a separate change. The new extracted values do not replace the notebook values in the historical hand comparison. Older version numbers were used inconsistently in conversation; identify a design by its capacitor values.
-
-The supplied T58F BSIM3v3.1 model is identified by the author as TSMC 180 nm. Both NMOS and PMOS cards are included unchanged numerically. Its flicker-noise coefficients were copied from another process according to the original comments; noise is not validated here.
-
-## Reproduce
-
-Install ngspice and Python, then run:
-
-```bash
-python -m pip install -r requirements.txt
-python scripts/run_spice.py
-python scripts/compare_designs.py --write
-python scripts/startup_model.py
-```
-
-The first command after installation regenerates the **new BSIM3 results**. The next two regenerate the **shared notebook-model comparison and three-pole startup calculation**. [Simulation instructions and LTspice circuit files](simulations/README.md).
-
-LTspice has not been rerun for the new circuits here. The new ngspice results are clearly labelled and a cross-simulator check remains useful. No process-corner, temperature, layout or noise validation is claimed.
-
-## Explore the work
-
-1. [New bulk-grounded validation: targets, data, plots and limitations](results/bulk-grounded/README.md).
-2. [Original/corrected historical comparison](comparison.md) and [why the capacitors changed](capacitor-revision.md).
-3. [Checked corrections to the handwritten approximations](results/technical-corrections.md).
-4. [Earlier handwritten pages 01–38](notes/README.md), including corrected-design work on pages 23–38, and [additional notebook collections](notes/additional-collections.md).
-5. [Earlier simulation evidence](results/evidence.md), [additional screenshots](results/additional-evidence.md) and [source-image manifest](results/source-manifest.csv).
-6. [Earlier square-law sizing analysis](design-calculations.md), retained as a separate historical model.
-
-The November collection contains **30 added notebook photographs and 35 simulation images**, including five corrected-capacitor transient screen photographs. All 65 image files and the earlier material are preserved. Original handwritten mistakes remain visible as part of the design history; the typed corrections identify which equations and results to use.
+This is a simulation and calculation project. The original notes and screenshots are preserved; typed summaries distinguish design estimates from recorded simulation results.

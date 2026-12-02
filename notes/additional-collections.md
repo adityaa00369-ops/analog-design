@@ -1,6 +1,6 @@
 # Additional handwritten calculations and capacitor correction
 
-These are the original supplied photographs, preserved without cropping, rotation or rewriting. Crossed-out work and arithmetic in a photograph remain part of the record; availability does not mean every equation is verified. The [comparison](../comparison.md) separates quoted notebook values from the common-parameter recalculation.
+These are the author's original photographs, preserved without cropping, rotation or rewriting. They cover the original transient analysis and the lower-cutoff correction. The [comparison](../comparison.md) distinguishes recorded notebook results from the consistently recalculated table.
 
 ## Original capacitors: 24.7 nF and 140.1 nF
 
@@ -48,7 +48,7 @@ The (0.707)^3 example in the photographed notes illustrates accumulated losses f
 
 ## Corrected-design work already in the repository
 
-These pages use CG = 123 nF and CD = 1 µF. They must not be marked as missing.
+These pages use the corrected CG = 123 nF and CD = 1 µF values.
 
 | Existing pages | Work present |
 |---|---|

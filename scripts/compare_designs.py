@@ -1,7 +1,8 @@
-"""Compare capacitor versions using the SAME notebook gm and ro.
+"""Documentation helper comparing Draft14 and Draft6 with the same notebook gm and ro.
 
 This evaluates a linear hand model; it does not run LTspice or extract BSIM
-parameters. Use --write to regenerate the two checked-in result tables.
+parameters. This assembly helper is not the author's original Python sizing
+source. Use --write to regenerate the two checked-in result tables.
 """
 import argparse
 import cmath
@@ -56,7 +57,7 @@ def tables():
         "The model includes finite ro between drain and source. It omits body effect and internal MOS capacitances.", "",
         "All amplitudes are **peak AC amplitudes**, with no DC offset. Phase is relative to the input cosine.",
         "For each row, x(t) = amplitude × cos(2π × 1000 × t + phase), after startup has settled.", "",
-        "| Quantity | Unit | Original peak | Original phase (°) | Corrected peak | Corrected phase (°) |",
+        "| Quantity | Unit | Draft14 peak | Draft14 phase (°) | Draft6 peak | Draft6 phase (°) |",
         "|---|---|---:|---:|---:|---:|",
     ]
     rows = []
@@ -68,7 +69,7 @@ def tables():
         lines.append(f"| {key} | {unit} | {av:.6f} | {ap:.6f} | {bv:.6f} | {bp:.6f} |")
         rows.append([key, unit, av, ap, bv, bp])
     lines += ["", "## Gain and isolated RC estimates", "",
-              "| Quantity | Original | Corrected |", "|---|---:|---:|"]
+              "| Quantity | Draft14 | Draft6 |", "|---|---:|---:|"]
     scalar_rows = [
         ("1 kHz voltage gain magnitude (V/V)", lambda n,cg,cd: abs(results[n]["v_out"]) / VIN),
         ("1 kHz voltage gain magnitude (dB)", lambda n,cg,cd: 20*math.log10(abs(results[n]["v_out"]) / VIN)),
@@ -86,7 +87,7 @@ def tables():
     lines += ["",
         "The gate τ is exact within this ideal-input, negligible-gate-current model. The output estimate assumes the source is at AC ground.",
         "RS CS = 4.8178 ms in both designs is a branch RC product, not the complete amplifier's source settling time.",
-        "Do not assign any of these τ values to every node. The [three-pole startup calculation](../scripts/startup_model.py) and [shared-parameter pole/coefficient results](shared-startup.json) state the initial conditions explicitly.", "",
+        "These isolated RC estimates are not a fit to the complete amplifier's startup waveform.", "",
         "See [the comparison and evidence status](../comparison.md) for notebook values, DC offsets and simulation cursor readings.", ""]
     return "\n".join(lines), rows
 

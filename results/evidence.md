@@ -1,8 +1,8 @@
-# Full screenshots for the two 1.8 V versions
+# Draft14 and Draft6 simulation screenshots
 
-Every image is kept at its original size, without cropping. Read DC first, then AC, then transient. The images below are historical runs. [Additional evidence](additional-evidence.md) now includes the newer current plots, both separate bulk-grounded DC checks and high-frequency cursors. Start with the [complete comparison](../comparison.md) for the distinction between cases.
+Every image is kept at its original size, without cropping. Read DC first, then AC, then transient. These are the author's supplied simulation captures. The [comparison](../comparison.md) brings together the calculated values and recorded readings.
 
-## Original (legacy Version 1): CG 24.7 nF, CD 140.1 nF, CS 22.10 µF
+## Draft14: original capacitors, CG 24.7 nF, CD 140.1 nF, CS 22.10 µF
 
 
 | Capture | What to inspect | Original upload |
@@ -25,21 +25,21 @@ Every image is kept at its original size, without cropping. Read DC first, then 
 | [16](screenshots/draft14/16-tran-load-later.png) | Load V(n004), later cursor | `image(9).png` |
 
 
-## Corrected (legacy Version 2): CG 123 nF, CD 1 µF, CS 22.10 µF
+## Draft6: corrected capacitors, CG 123 nF, CD 1 µF, CS 22.10 µF
 
 | Step | Full screenshot | What to read |
 |---|---|---|
 | 1. DC | [Operating point](screenshots/draft6/03-op-revised.png) | Drain current, supply current and node voltages |
 | 2. AC | [Lower-frequency response](screenshots/draft6/05-ac-revised.png) | Cursor at 101.83585 Hz and 16.472597 dB |
 
-Corrected-design handwritten AC/transient work is already present on [notebook pages 23–38](../notes/README.md#startup-and-signal-flow-from-input-to-load). [Five corrected transient screen photographs](additional-evidence.md#corrected-capacitor-transient-screen-photographs) show CG = 123 nF and CD = 1 µF explicitly: gate voltage, source voltage/RS current, CS current, RD current and output voltage/CD current. Their availability is confirmed; detailed reconciliation of startup coefficients remains separate.
+Corrected-design handwritten AC/transient work is on [notebook pages 23–38](../notes/README.md#startup-and-signal-flow-from-input-to-load). [Five corrected transient screen photographs](additional-evidence.md#corrected-capacitor-transient-screen-photographs) show CG = 123 nF and CD = 1 µF: gate voltage, source voltage/RS current, CS current, RD current and output voltage/CD current.
 
 ## How to compare the cursors
 
-Version 1 has a 19.640244 dB midband reference. Its 190.694 Hz cursor reads 16.356329 dB: a drop of about 3.28 dB. Version 2's cursor is also near the lower crossing. To measure exactly, subtract 3.0103 dB from the midband gain of the same run and find that level.
+Draft14 has a 19.640244 dB midband reference. Its 190.694 Hz cursor reads 16.356329 dB: a drop of about 3.28 dB. Draft6's cursor is also near the lower crossing. To measure exactly, subtract 3.0103 dB from the midband gain of the same run and find that level.
 
-[Read why the capacitors changed](../capacitor-revision.md). The later high-frequency screenshots supplied in the discussion show a Version 2 cursor near 1.93 GHz. Confirm its same-run midband reference and bulk connection before treating it as a final upper-cutoff result.
+[Read why the capacitors changed](../capacitor-revision.md). Additional high-frequency captures are preserved in the index below; they are amplifier simulation readings, not measurements of transistor transit frequency.
 
 ## New evidence collections
 
-[Current plots, high-frequency captures and both bulk-grounded DC checks](additional-evidence.md) · [Cursor readings as CSV](screenshot-cursors.csv) · [Source filenames and checksums](source-manifest.csv).
+[Additional supplied screenshots and current plots](additional-evidence.md) · [Cursor readings as CSV](screenshot-cursors.csv) · [Source filenames and checksums](source-manifest.csv).

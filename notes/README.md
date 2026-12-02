@@ -1,6 +1,6 @@
 # Original handwritten amplifier notes
 
-Start with the [complete original/corrected comparison](../comparison.md) and the [additional notebook collections](additional-collections.md). The earlier typed sizing model remains in [worked notes](../design-calculations.md). Use the table below to find the matching notebook pages by topic. Page numbers identify photos and follow the appendix grouping. The typed notes set the reading sequence.
+Start with the [Draft14/Draft6 comparison](../comparison.md) and the [design walkthrough](../design-calculations.md). Use the table below to find the matching handwritten pages by topic. Page numbers identify photos and follow the appendix grouping.
 
 | If you are reading about… | Open these handwritten pages |
 |---|---|
@@ -10,7 +10,7 @@ Start with the [complete original/corrected comparison](../comparison.md) and th
 | Capacitor values and frequency response | [19–22](#capacitor-sizing-and-frequency-response) |
 | Startup and the waveforms at each node | [23–38](#startup-and-signal-flow-from-input-to-load) |
 
-These photos preserve the author’s original hand work, including crossed-out work and early values. They are a notebook appendix, not extra verified simulation results. Both capacitor calculations belong in this project. Keep the 24.7 nF / 140.1 nF work under Version 1 and the 123 nF / 1 µF work under Version 2. Read [why the values changed](../capacitor-revision.md) between the DC and transient sections. The common DC calculation comes first; the two AC and startup calculations follow separately. Read the typed notes for corrections. The table lists the original filenames.
+These photos preserve the author's original calculations, including crossed-out work and early values. Draft14 uses 24.7 nF / 140.1 nF coupling capacitors; Draft6 uses 123 nF / 1 µF. Read [why the values changed](../capacitor-revision.md) between the DC and transient sections. The table lists the original filenames.
 
 ## Circuit and small-signal foundations
 
@@ -56,7 +56,7 @@ These photos preserve the author’s original hand work, including crossed-out w
 
 ## Startup and signal flow from input to load
 
-**Corrected capacitors: CG = 123 nF and CD = 1 µF.** These AC and transient calculations are already available; they are not missing. They preserve the original working and still need numerical reconciliation where assumptions or arithmetic differ. The [shared-parameter comparison](../comparison.md) uses gm = 8.340 mS and ro = 36 kΩ for both designs.
+**Draft6, corrected capacitors: CG = 123 nF and CD = 1 µF.** These pages cover the corrected circuit's AC and transient analysis. The [comparison](../comparison.md) uses the same notebook gm = 8.340 mS and ro = 36 kΩ for both designs.
 
 | Page | What to follow | Original upload |
 |---|---|---|
@@ -77,14 +77,9 @@ These photos preserve the author’s original hand work, including crossed-out w
 | [37](original-pages/37-195448.jpg) | Drain voltage and current in transient | `IMG20260414195448.jpg` |
 | [38](original-pages/38-200128.jpg) | Load voltage comparison and current reference directions | `IMG20260414200128.jpg` |
 
-## Where the calculations were corrected
+## Reading the calculations
 
-- The power-budget calculation includes the gate-divider current.
-- The width calculation explains why the earlier Python estimate and the width used in LTspice differ.
-- The output coupling capacitor sees the sum of the resistances on its two sides in the isolated network.
-- The cutoff calculation uses the combined nodal response, including the source bypass pole and zero.
-- The starting capacitor voltages set the extra terms seen during startup. The current sign depends on the chosen current direction.
-- The small-signal output resistance connects between drain and source. The corrected analysis states when the source is approximated as AC ground.
+The typed walkthrough distinguishes sizing estimates from the simulated operating point and includes the divider in total supply power. The capacitor discussion distinguishes each RC corner from the full amplifier's cutoff. The transient comparison distinguishes DC offsets, AC amplitudes and instantaneous cursor readings. Original handwritten pages remain unchanged.
 
 ## New collections and status
 
